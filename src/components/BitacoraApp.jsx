@@ -1,30 +1,8 @@
-import { useState, useEffect } from "react";
-
 const BitacoraApp = () => {
-  const [texto, setTexto] = useState("");
-
-  useEffect(() => {
-    const cargarTexto = () => {
-      const store = JSON.parse(localStorage.getItem("bitacora")) || "";
-
-      setTexto(store);
-    };
-    cargarTexto();
-  }, []);
-
-  useEffect(() => {
-    const guardarActualizaciones = () => {
-      localStorage.setItem("bitacora", JSON.stringify(texto));
-    };
-
-    if (texto) guardarActualizaciones();
-  }, [texto]);
   return (
     <section>
       <h1>Bitácora de momentos</h1>
       <textarea
-        value={texto}
-        onChange={(e) => setTexto(e.target.value)}
         name="bio"
         id="bio"
         style={{
