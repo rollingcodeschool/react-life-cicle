@@ -1,8 +1,37 @@
+import { useState, useEffect } from "react";
+
 const BitacoraApp = () => {
+  const [texto, setTexto] = useState("");
+
+  useEffect(() => {
+    const cargarTexto = () => {
+      //verificar si hay algo en localStorage con la clave bitacora
+
+      const store = JSON.parse(localStorage.getItem("bitacora")) || "";
+      setTexto(store);
+    };
+
+    cargarTexto();
+  }, []);
+
+  useEffect(() => {
+    const guardarActualizacion = () => {
+      localStorage.setItem("bitacora", JSON.stringify(texto));
+    };
+
+    if (texto) guardarActualizacion();
+  }, [texto]);
+
+  const handleChange = (event) => {
+    setTexto(event.target.value);
+    // console.log(event.target.value);
+  };
   return (
     <section>
       <h1>Bitácora de momentos</h1>
       <textarea
+        value={texto}
+        onChange={handleChange}
         name="bio"
         id="bio"
         style={{
