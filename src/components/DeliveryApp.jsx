@@ -6,6 +6,7 @@ import tienda from "../assets/tienda.gif";
 const DeliveryApp = () => {
   const [imagen, setImagen] = useState(tienda);
   const [loading, setLoading] = useState(false);
+  const [showMessage, setShowMessage] = useState(false);
 
   const procesarPedido = () => {
     setLoading(true);
@@ -13,11 +14,13 @@ const DeliveryApp = () => {
 
     setTimeout(() => {
       setImagen(aviso);
+      setShowMessage(true);
     }, 5000);
 
     setTimeout(() => {
       setImagen(tienda);
       setLoading(false);
+      setShowMessage(false);
     }, 10000);
   };
   return (
@@ -50,20 +53,24 @@ const DeliveryApp = () => {
           </button>
         </div>
         <footer style={{ margin: "20px, 0px", padding: "10px 5px" }}>
-          <div
-            style={{
-              backgroundColor: "green",
-              borderRadius: "10px",
-            }}
-          >
-            <p
+          {showMessage && (
+            <div
               style={{
-                fontFamily: "fantasy",
-                fontSize: "30px",
-                color: "white",
+                backgroundColor: "green",
+                borderRadius: "10px",
               }}
-            ></p>
-          </div>
+            >
+              <p
+                style={{
+                  fontFamily: "fantasy",
+                  fontSize: "30px",
+                  color: "white",
+                }}
+              >
+                Retirá tu comida!😋
+              </p>
+            </div>
+          )}
         </footer>
       </article>
     </div>
